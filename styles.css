@@ -1,0 +1,200 @@
+/* === Global === */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  margin: 0;
+  background: #f4f6f8;
+  color: #222;
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* === Sidebar === */
+.sidebar {
+  width: 250px;
+  min-height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 999;
+  background: linear-gradient(180deg, #1e3c72, #2a5298);
+  color: #fff;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 3px 0 15px rgba(0, 0, 0, 0.15);
+}
+
+.sidebar.collapsed {
+  margin-left: -250px;
+}
+
+/* === Header Sidebar === */
+.sidebar-header {
+  text-align: center;
+  padding: 15px 10px 25px;
+  transition: background 0.3s ease;
+}
+
+.sidebar-header:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.sidebar-logo {
+  max-width: 300px;
+  height: auto;
+  display: block;
+  margin: 10px auto;
+  background: #fff;
+  border-radius: 12px;
+  padding: 100px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sidebar-header:hover .sidebar-logo {
+  transform: scale(1.05);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.sidebar h2 {
+  margin: 10px 0 0;
+  font-size: 18px;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* === Menu Navigasi === */
+.sidebar nav a,
+.sidebar .nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  margin: 4px 10px;
+  border-radius: 8px;
+  color: #f1f1f1;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  transition: all 0.25s ease;
+}
+
+.sidebar nav a:hover,
+.sidebar .nav-link:hover {
+  background: rgba(255, 255, 255, 0.15);
+  padding-left: 25px;
+  box-shadow: inset 3px 0 0 #ffc107;
+  transform: translateX(3px);
+}
+
+.sidebar nav a.active {
+  background: rgba(255, 255, 255, 0.25);
+  font-weight: bold;
+  box-shadow: inset 3px 0 0 #ffc107;
+}
+
+/* === Logout (warna merah) === */
+.sidebar a.text-danger {
+  color: #ff6b6b;
+}
+.sidebar a.text-danger:hover {
+  background-color: rgba(255, 107, 107, 0.15);
+  box-shadow: inset 3px 0 0 #ff6b6b;
+  color: #fff;
+}
+
+/* === Footer Sidebar === */
+.sidebar-footer {
+  text-align: center;
+  font-size: 12px;
+  opacity: 0.8;
+  color: #fff;
+  padding: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* === Main Content === */
+.main {
+  flex-grow: 1;
+  margin-left: 250px;
+  transition: margin-left 0.3s ease;
+}
+
+.sidebar.collapsed ~ .main {
+  margin-left: 0;
+}
+
+/* === Topbar === */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #fff;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border-radius: 0 0 10px 10px;
+}
+
+/* === Tombol Menu Putih === */
+.btn-menu {
+  background: #fff;
+  color: #000;
+  border: 2px solid #fff;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.btn-menu:hover,
+.btn-menu:focus,
+.btn-menu:active {
+  background: #f1f1f1;
+  border-color: #fff;
+  color: #000;
+  transform: scale(1.05);
+}
+
+/* === Table === */
+.table {
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+.table thead {
+  background-color: #0d6efd;
+  color: white;
+}
+.table-striped tbody tr:nth-of-type(odd) {
+  background-color: rgba(13, 110, 253, 0.05);
+}
+
+/* === Buttons umum === */
+.btn {
+  border-radius: 8px;
+  transition: transform 0.2s;
+}
+.btn:hover {
+  transform: scale(1.05);
+}
+
+/* === Footer Sidebar Responsif === */
+@media (max-width: 768px) {
+  .sidebar {
+    margin-left: -250px;
+  }
+  .sidebar.active {
+    margin-left: 0;
+  }
+  .main {
+    margin-left: 0;
+  }
+  .sidebar.active ~ .main {
+    margin-left: 250px;
+  }
+}
